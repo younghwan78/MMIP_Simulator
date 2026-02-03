@@ -1,0 +1,56 @@
+subsystems:
+  ISP_TOP:
+    position: {x: 400, y: 600}
+    width: 400
+    height: 300
+    ips:
+      CSIS:
+        position: {x: 350, y: 300}
+        width: 550
+        height: 280
+        modules:
+          - name: DC-PHY
+            position: {x: 80, y: 100}
+          - name: CSIS LINK
+            position: {x: 230, y: 100}
+          - name: CSIS cout
+            position: {x: 380, y: 100}
+      BYRP:
+        position: {x: 350, y: 1000}
+        width: 550
+        height: 280
+        modules:
+          - name: BayerDNS
+            position: {x: 80, y: 100}
+          - name: BayerCrop
+            position: {x: 230, y: 100}
+          - name: BayerScaler
+            position: {x: 380, y: 100}
+      RGBP:
+        position: {x: 350, y: 1700}
+        width: 550
+        height: 280
+        modules:
+          - name: RGBDNScaler
+          - name: RGBGamma
+          - name: RGBYUV
+  
+  DISP_TOP:
+    position: {x: 1000, y: 600}
+    width: 400
+    height: 300
+    ips:
+      DPU:
+        position: {x: 350, y: 300}
+        width: 550
+        height: 280
+        modules:
+          - name: DECON
+          - name: DPP
+          - name: WRITEBACK
+      DSI:
+        position: {x: 350, y: 1000}
+        width: 550
+        height: 280
+        modules:
+          - name: DSI-LINK

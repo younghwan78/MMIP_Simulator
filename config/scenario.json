@@ -1,0 +1,44 @@
+{
+  "subsystem_pipeline": [
+    {
+      "src": "ISP_TOP",
+      "dst": "DISP_TOP"
+    }
+  ],
+  "pipeline": [
+    {
+      "src": "CSIS",
+      "dst": "BYRP"
+    },
+    {
+      "src": "BYRP",
+      "dst": "RGBP"
+    },
+    {
+      "src": "RGBP",
+      "dst": "DPU"
+    }
+  ],
+  "module_pipelines": {
+    "CSIS": [
+      {
+        "src": "DC-PHY",
+        "dst": "CSIS LINK"
+      },
+      {
+        "src": "CSIS LINK",
+        "dst": "CSIS cout"
+      }
+    ],
+    "BYRP": [
+      {
+        "src": "BayerDNS",
+        "dst": "BayerCrop"
+      },
+      {
+        "src": "BayerCrop",
+        "dst": "BayerScaler"
+      }
+    ]
+  }
+}
